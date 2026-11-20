@@ -71,6 +71,32 @@ body {
   --onepage-callout-example: #57786f;
   --onepage-callout-quote: #7d7368;
 
+  /* Canvas 六色预设：Obsidian 原生接的是 macOS 系统色（高彩度偏冷），铺在暖白/暖棕纸面上
+     像贴纸。这里改接 Callout 墨色 / 强调色 / 标题色 —— 用户改 Callout 或强调色时画布跟着变。
+     ⚠️ 只重绑 `--canvas-color-N`（见 §8 接线），**不要动 `--color-*`** —— 那会连带
+     标签 / 报错 / 插件配色一起变（Canvas 原生就是 `--canvas-color-N: var(--color-red)` 这批）。 */
+  --onepage-canvas-color-1: var(--onepage-callout-fail);
+  --onepage-canvas-color-2: var(--onepage-callout-important);
+  --onepage-canvas-color-3: var(--onepage-callout-tip);
+  --onepage-canvas-color-4: var(--onepage-callout-success);
+  --onepage-canvas-color-5: var(--text-accent);
+  --onepage-canvas-color-6: var(--onepage-typo-h2);
+
+  /* 六色的**实色**版本：只在 Style Settings 打开「自定义六色」（body.canvas-custom）时接管。
+     默认路径走上面的派生值 → 用户改 Callout / 强调色 / 标题色时画布自动跟随；
+     打开开关才切成固定 hex（默认值 = 当前派生结果，verify 会逐字校验，暗色另给一套）。 */
+  --onepage-canvas-solid-1: #a5523f;
+  --onepage-canvas-solid-2: #a97323;
+  --onepage-canvas-solid-3: #8a6a2c;
+  --onepage-canvas-solid-4: #4e7a4e;
+  --onepage-canvas-solid-5: #0e6e63;
+  --onepage-canvas-solid-6: #52377a;
+
+  /* 「未着色」元素的默认灰：没选颜色的卡片描边 / 连线 / 空位占位色。
+     Obsidian 原生硬编码 #c0c0c0（暗色 #7e7e7e）——冷灰，压在暖纸面上发青、且太淡
+     （描边还要再兑 45% 透明）。这里换成暖灰，明度比原生深一档，边框才立得住。 */
+  --onepage-canvas-default: #ada396;
+
   /* 正文文字：normal = 正文 / muted = 次要（属性名、状态栏） / faint = 弱化（占位、行号） */
   --onepage-text-normal: #3d3730;
   --onepage-text-muted: #857d70;
@@ -148,6 +174,15 @@ body.theme-dark {
   --onepage-callout-example: #8fb0a4;
   --onepage-callout-quote: #a89b8d;
 
+  /* 六色实色（自定义六色开关用） */
+  --onepage-canvas-solid-1: #cb8272;
+  --onepage-canvas-solid-2: #d3a765;
+  --onepage-canvas-solid-3: #c9a86a;
+  --onepage-canvas-solid-4: #84b489;
+  --onepage-canvas-solid-5: #6db3a3;
+  --onepage-canvas-solid-6: #8567bd;
+  --onepage-canvas-default: #68615a;
+
   --onepage-text-normal: #cfc7bd;
   --onepage-text-muted: #948d83;
   --onepage-text-faint: #6b665e;
@@ -221,6 +256,39 @@ body {
   --onepage-bases-row-height: 34px;
   --onepage-bases-group-gap: 18px;
   --onepage-bases-card-radius: 12px;
+}
+
+/* ---------------------------------------------------------------------
+   4.1 组件（Canvas）
+   ---------------------------------------------------------------------
+   结构与位置规则在 90-onepage.css §23。这里只放「可调项」的默认值。 */
+body {
+  /* 卡片 / 分组框圆角（基座卡片是 --radius-m: 8px，OnePage 比原生略大一点） */
+  --onepage-canvas-radius: 10px;
+  --onepage-canvas-group-radius: 12px;
+
+  /* 彩色卡片的描边浓度：canvas-color 兑透明。原生是满色 1px，在纸上太响 */
+  --onepage-canvas-card-border: 45%;
+  /* 彩色卡片底 / 分组填充：原生 7%，分组用更淡的一档，避免整块发灰 */
+  --onepage-canvas-card-fill: 7%;
+  --onepage-canvas-group-fill: 5%;
+
+  /* 发丝线浓度：分组框 / 连线标签 / 画布浮层共用（Cupertino 4.1.0 的
+     --background-modifier-border 是不透明冷灰 #d0d0d2，在纸面上发青，不用它） */
+  --onepage-canvas-hairline: 22%;
+  /* 背景点阵浓度 */
+  --onepage-canvas-dot: 26%;
+
+  /* 连线：原生 2px 满色（缩得越大越粗），改 1.5px 更接近发丝 */
+  --onepage-canvas-edge-width: 1.5px;
+
+  /* 分组标题（骑线 legend）：字号 = 1em 跟随卡片字号（原生 1.5em 太大），
+     inset = 左缩进，pad = 内边距 */
+  --onepage-canvas-label-size: 1em;
+  --onepage-canvas-label-inset: 14px;
+  --onepage-canvas-label-pad-y: 2px;
+  --onepage-canvas-label-pad-x: 8px;
+  --onepage-canvas-label-radius: 5px;
 }
 
 /* ---------------------------------------------------------------------
@@ -361,4 +429,50 @@ body.mermaid-custom {
   --mermaid-color-6: var(--onepage-mermaid-color-6);
   --mermaid-color-7: var(--onepage-mermaid-color-7);
   --mermaid-color-8: var(--onepage-mermaid-color-8);
+}
+
+/* ---------------------------------------------------------------------
+   8. 接线：Canvas → 令牌
+   ---------------------------------------------------------------------
+
+   Obsidian（app.css `body`）提供的画布变量，主题只重绑这组，不写 `.canvas-*` 选择器：
+
+     --canvas-background      画布底（= var(--background-primary)）
+     --canvas-dot-pattern     背景点阵（= var(--color-base-30)，冷灰）
+     --canvas-card-label-color 卡片小标题（= var(--text-faint)）
+     --canvas-color           无彩色节点/连线的默认色（原生硬编码 #c0c0c0 / 暗色 #7e7e7e）
+     --canvas-color-1…6       六色预设（原生 = --color-red / orange / … 系统色）
+
+   ⚠️ 六色**只重绑 `--canvas-color-N`**：`.mod-canvas-color-5 { --canvas-color: var(--canvas-color-5) }`
+      是唯一的接入点，改 `--color-*` 会连带标签、报错、插件配色一起变。
+   ⚠️ `--canvas-color` 是「无彩色」的兜底（原生冷灰 #c0c0c0），接 `--onepage-canvas-default` 暖灰；
+      有色的节点/连线由 `.mod-canvas-color-N` 在**元素自身**覆盖，不受这里影响。 */
+body {
+  --canvas-background: var(--onepage-bg-primary);
+  --canvas-dot-pattern: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-dot), transparent);
+  --canvas-card-label-color: var(--onepage-text-faint);
+  --canvas-color: var(--onepage-canvas-default);
+
+  --canvas-color-1: var(--onepage-canvas-color-1);
+  --canvas-color-2: var(--onepage-canvas-color-2);
+  --canvas-color-3: var(--onepage-canvas-color-3);
+  --canvas-color-4: var(--onepage-canvas-color-4);
+  --canvas-color-5: var(--onepage-canvas-color-5);
+  --canvas-color-6: var(--onepage-canvas-color-6);
+}
+
+/* ⚠️ app.css 把「无彩色」写成了两处：`body`（#c0c0c0）与 `body.theme-dark`（#7e7e7e），
+   后者特异性 (0,1,1) 高于上面那条 `body` —— 不在暗色里再声明一次，暗色画布仍是原生冷灰。 */
+body.theme-dark {
+  --canvas-color: var(--onepage-canvas-default);
+}
+
+/* 开关打开（body.canvas-custom）后，六色改用固定实色；纸面配色与浓度仍走令牌。 */
+body.canvas-custom {
+  --onepage-canvas-color-1: var(--onepage-canvas-solid-1);
+  --onepage-canvas-color-2: var(--onepage-canvas-solid-2);
+  --onepage-canvas-color-3: var(--onepage-canvas-solid-3);
+  --onepage-canvas-color-4: var(--onepage-canvas-solid-4);
+  --onepage-canvas-color-5: var(--onepage-canvas-solid-5);
+  --onepage-canvas-color-6: var(--onepage-canvas-solid-6);
 }

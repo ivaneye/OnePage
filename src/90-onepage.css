@@ -1949,3 +1949,185 @@ body .nn-calendar-right-sidebar {
 body.is-translucent .nn-list-sticky-header {
   --nn-theme-list-bg: color-mix(in srgb, var(--onepage-sidebar-bg) 96%, transparent);
 }
+
+/* ---------- 23. Canvas：纸面配色 + 分组标题骑线 ----------
+
+   变量接线在 src/20-tokens.css §8（--canvas-* ← 令牌），这里只放结构与位置规则。
+   DOM 依据（Obsidian 1.14 app.css，逐条核对过）：
+     .canvas-wrapper（JS 挂 --zoom-multiplier）
+       ├ .canvas-background > circle                    背景点阵
+       ├ .canvas-edges                                  连线（path.canvas-display-path / polygon.canvas-path-end）
+       └ .canvas-node
+           ├ .canvas-node-container > .canvas-node-content   卡片底 / 描边
+           ├ .canvas-node-label                          卡片小标题（缩得很小或悬停才出现）
+           └ .canvas-group-label                         分组标题（只有分组节点有）
+
+   画布在基座里几乎是裸的（Cupertino 4.1.0 全表只有一条 .canvas-card-menu），
+   所以这一节不是「改」，而是把系统色 + 系统几何换成 OnePage 的纸面语言。
+
+   ⚠️ 分组标题：原生画在框**外**上方（top 负值 + translateY(-100%)，transform-origin: bottom left）。
+      这里改成「骑线」——压在分组边框上、下半截进框里（HTML fieldset 的 legend 效果）。
+      · 为什么不是**完全**放进框内：内容位置写死在 .canvas 文件坐标里（卡片内边距 18px），
+        标题进框 20px 就直接压住第一行卡片；而且分组节点 z-index 极负（实测 -137808），
+        标签会被同层卡片盖住（试过，改完看不见标题）。
+      · 骑线只吃掉约 10px，18px 内边距的图不重叠 → 与库里 Canvas 规范的「标题带 58px 在框外」
+        兼容，规范不用改。
+   ⚠️ 必须保留 scale(var(--zoom-multiplier)) 和 max-width: calc(100% / var(--zoom-multiplier))：
+      --zoom-multiplier 是 1/√实际缩放（实测缩放 0.65 时为 1.24），让标题比画布缩得慢；
+      去掉 scale → 缩小后标题相对分组越来越小；去掉 max-width 里的除法 → 长标题溢出框外不省略。
+   ⚠️ .canvas-group-label 是分组**唯一的**抓取 / 双击改名热区：
+      .canvas-node-group:not(.is-focused):not(.is-selected) 是 pointer-events:none，
+      只有标签是 pointer-events:initial + cursor:grab。改位置可以，别让它被内容盖住，
+      否则分组拖不动、也改不了名。 */
+
+/* —— 分组：暖灰发丝框 + 极淡填充（原生是满色 1px + 7% 系统色） —— */
+.canvas-node-group .canvas-node-container {
+  border-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--onepage-canvas-group-radius);
+}
+
+.canvas-node-group.is-themed .canvas-node-container {
+  border-color: color-mix(in srgb, var(--canvas-color) 40%, transparent);
+}
+
+.canvas-node-group .canvas-node-content {
+  background-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-group-fill), transparent);
+}
+
+.canvas-node-group.is-themed .canvas-node-content {
+  background-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-group-fill), transparent);
+}
+
+/* —— 分组标题：骑线 legend ——
+   上半截在框外、下半截在框内，纸面底把边框线「咬」出一个缺口。 */
+.canvas-node-group > .canvas-group-label {
+  top: 0;
+  left: calc(var(--onepage-canvas-label-inset) * var(--zoom-multiplier));
+  transform: translateY(-50%) scale(var(--zoom-multiplier));
+  transform-origin: left center;
+  max-width: calc(100% / var(--zoom-multiplier) - 2 * var(--onepage-canvas-label-inset));
+  padding: var(--onepage-canvas-label-pad-y) var(--onepage-canvas-label-pad-x);
+  font-size: var(--onepage-canvas-label-size);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  border-radius: var(--onepage-canvas-label-radius);
+  color: var(--onepage-text-muted);
+  background-color: var(--onepage-bg-primary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+}
+
+/* 有主题色的分组：标签底仍然是纸面（保持骑线的缺口），只用彩色文字标记归属。
+   原生这里给的是 `background-color: var(--canvas-color)` + 白字，压上去像一块色块。 */
+.canvas-node-group.is-themed > .canvas-group-label:not([contenteditable="true"]) {
+  background-color: var(--onepage-bg-primary);
+  color: color-mix(in srgb, var(--canvas-color) 62%, var(--onepage-text-normal));
+}
+
+/* 原生还会给 .mod-foreground-light/dark 的标签配白字（特异性更高），一并接管 */
+.canvas-node-group.is-themed > .canvas-group-label:not([contenteditable="true"]):is(.mod-foreground-light, .mod-foreground-dark) {
+  color: color-mix(in srgb, var(--canvas-color) 62%, var(--onepage-text-normal));
+}
+
+/* —— 卡片：圆角大一点，彩色描边降到 45%（原生满色 1px） —— */
+.canvas-node:not(.canvas-node-group) > .canvas-node-container {
+  border-radius: var(--onepage-canvas-radius);
+  border-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-card-border), transparent);
+}
+
+.canvas-node:not(.canvas-node-group).is-themed > .canvas-node-container {
+  border-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-card-border), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--canvas-color) 22%, transparent), var(--shadow-stationary);
+}
+
+.canvas-node.is-themed .canvas-node-content {
+  background-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-card-fill), transparent);
+}
+
+/* —— 连线：线宽 1.5px（原生 2px），颜色沿用 --canvas-color（有色的连线仍然是自己的颜色） —— */
+.canvas-edges path.canvas-display-path {
+  stroke-width: calc(var(--onepage-canvas-edge-width) * var(--zoom-multiplier));
+}
+
+/* 连线标签：纸面小药丸，用来遮住穿过的线（原生只有 --background-primary 底） */
+.canvas-path-label {
+  color: var(--onepage-text-muted);
+  background-color: var(--onepage-bg-primary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--radius-s);
+}
+
+/* —— 画布浮层：底部卡片菜单 / 右侧控制条 / 右键菜单，统一纸面 + 发丝线 + 大圆角 —— */
+.canvas-card-menu,
+.canvas-control-group,
+.canvas-menu,
+.canvas-submenu {
+  background-color: var(--onepage-bg-primary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--onepage-canvas-radius);
+  box-shadow: var(--shadow-s);
+}
+
+/* 控制条内部的分隔线：基座 4.1.0 的 --background-modifier-border 是不透明冷灰，发青 */
+.canvas-control-item {
+  border-bottom-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+}
+
+.canvas-card-menu .canvas-card-menu-divider {
+  background-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+}
+
+/* —— 选中 / 聚焦：用 OnePage 的强调色（原生走 --color-accent，可能与主题强调色不是一个） —— */
+.canvas-selection {
+  border-color: var(--text-accent);
+  background-color: color-mix(in srgb, var(--text-accent) 8%, transparent);
+}
+
+.canvas-selection.mod-group-selection {
+  border-color: color-mix(in srgb, var(--text-accent) 30%, transparent);
+  background-color: color-mix(in srgb, var(--text-accent) 3%, transparent);
+  border-radius: var(--onepage-canvas-group-radius);
+}
+
+.canvas-node:not(.canvas-node-group).is-selected > .canvas-node-container,
+.canvas-node:not(.canvas-node-group).is-focused > .canvas-node-container {
+  border-color: var(--text-accent);
+  box-shadow: var(--shadow-stationary), 0 0 0 2px var(--text-accent);
+}
+
+/* —— 缩略图：冷灰改暖灰（原生 rect 用 --background-modifier-border、视野框用 silver） —— */
+.canvas-minimap rect {
+  stroke: color-mix(in srgb, var(--onepage-canvas-default) 70%, transparent);
+  fill: color-mix(in srgb, var(--onepage-canvas-default) 70%, transparent);
+}
+
+.canvas-minimap path {
+  stroke: color-mix(in srgb, var(--onepage-canvas-default) 45%, transparent);
+}
+
+/* 连线端点的小圆环：基座 4.1.0 的 --background-modifier-border 是不透明冷灰，发青 */
+.canvas-node-connection-point:after {
+  border-color: color-mix(in srgb, var(--onepage-canvas-default) 70%, transparent);
+}
+
+/* —— Style Settings「分组标题画在框外」（body.canvas-label-outside）——
+   图片 / 文件节点铺满分组（内容贴到框顶）时，骑线标签会被卡片盖住（实测 TOGAF 图）。
+   打开开关就退回原生位置：完全在框外上方，只换字体与发丝描边，不动位置。 */
+body.canvas-label-outside .canvas-node-group > .canvas-group-label {
+  top: calc(-1 * var(--size-4-1) * var(--zoom-multiplier));
+  transform: translateY(-100%) scale(var(--zoom-multiplier));
+  transform-origin: left bottom;
+  max-width: calc(100% / var(--zoom-multiplier));
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* —— 嵌入到笔记里的 Canvas（`![[xxx.canvas]]`）——
+   Obsidian 的嵌入**不是**真实画布：渲染的是 `svg.canvas-minimap`，每个节点一个 rect，
+   没有文字、不可缩放。所以嵌入性内容只能是「缩略图」，要真实图只能导出 PNG 再 ![[…]]。
+   这里把它做成一张缩略图卡片（纸面下沉一档 + 发丝描边），别像浮在纸面上的残影。 */
+.inline-embed > .canvas-minimap {
+  padding: var(--size-4-2);
+  background-color: var(--onepage-bg-secondary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--onepage-canvas-radius);
+}

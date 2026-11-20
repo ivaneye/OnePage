@@ -36,8 +36,12 @@ const EXTERNAL_VARS = new Set([
   "--readable-spacing-modifier", "--metadata-label-width-modifier",
   "--mobile-sidebar-width-override", "--embed-border-color", "--embed-border-thickness",
   "--table-text-align-header", "--table-text-align-body", "--bases-table-align-items",
-  "--mono-rgb-100", "--font-normal", "--checkbox-size", "--size-4-2",
+  "--mono-rgb-100", "--font-normal", "--checkbox-size", "--size-4-1", "--size-4-2",
   "--background-modifier-hover", "--font-monospace",
+  // —— Obsidian 本体：Canvas（app.css，1.14 已核对）——
+  // `.canvas-wrapper { --zoom-multiplier: 1; --shadow-stationary: … }`，JS 会按缩放改写
+  // --zoom-multiplier（= 1/√实际缩放）。src/90-onepage.css §23 摆分组标题时用它做反向缩放。
+  "--zoom-multiplier", "--shadow-stationary",
   // 4.1.0 起基座不再自带这一项（3.2.12 里有 3 处定义），改由核心提供：
   // app.css:2949 `--background-modifier-border-hover: var(--color-base-35)`
   // 用途：src/90-onepage.css 的滚动条 thumb:hover。

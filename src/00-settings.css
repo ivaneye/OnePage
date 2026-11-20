@@ -134,6 +134,16 @@ settings:
         default-light: '#52377a'
         default-dark: '#8567bd'
     -
+        id: onepage-canvas-default
+        title: '未着色的默认灰'
+        title.en: 'Uncolored Gray'
+        description: '没选颜色的卡片描边、连线、空位都走这个色（默认 #ada396 暖灰 / 暗色 #68615a）。原生是冷灰 #c0c0c0，在纸上发青；想更明显就调深一点'
+        description.en: 'Used by cards/edges/placeholders without a color (default #ada396 light / #68615a dark). Obsidian’s native #c0c0c0 is a cool gray that turns blue-ish on warm paper; darken it to make frames stronger.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#ada396'
+        default-dark: '#68615a'
+    -
         id: onepage-typo-h3
         title: 三级标题
         title.en: Heading 3
@@ -632,6 +642,200 @@ settings:
         format: hex
         default-light: '#b1aca2'
         default-dark: '#8a8478'
+
+    -
+        id: onepage-canvas
+        title: Canvas 画布
+        title.en: Canvas
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: onepage-canvas-radius
+        title: 卡片圆角
+        title.en: Card Radius
+        description: '画布卡片 / 浮层的圆角（默认 10px）；0 = 直角'
+        description.en: 'Corner radius of canvas cards and floating bars (default 10px); 0 = square.'
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 20
+        step: 1
+        format: px
+    -
+        id: canvas-label-outside
+        title: 分组标题画在框外
+        title.en: Group Label Outside
+        description: 默认画在分组边框上（骑线，下半截进框）；开启后回到原生位置（完全在框外上方）。分组内容贴到框顶时（图片/文件节点铺满）标签会被盖住，这时打开本项
+        description.en: 'By default the group label straddles the frame line (fieldset style). Turn on to restore the native position fully above the frame — useful when a group’s content is flush with its top edge (e.g. a full-bleed image node).'
+        type: class-toggle
+
+    -
+        id: onepage-canvas-colors
+        title: 预设色（六色 + 默认灰）
+        title.en: Color Presets
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: canvas-custom
+        title: 自定义六色
+        title.en: Custom Presets
+        description: 默认跟随「Callout 配色 / 强调色 / 标题色」（改那些，画布跟着变）。打开本项才启用下面六个固定色（「未着色」的默认灰始终独立）
+        description.en: 'Off by default: the six presets follow your Callout ink / accent / heading colors. Turn on to use the six fixed colors below instead. The “uncolored” gray below is always independent.'
+        type: class-toggle
+    -
+        id: onepage-canvas-solid-1
+        title: '色 1（陶红）'
+        title.en: 'Color 1 (Clay)'
+        description: '默认 #a5523f（浅色） / #cb8272（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #a5523f (light) / #cb8272 (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#a5523f'
+        default-dark: '#cb8272'
+    -
+        id: onepage-canvas-solid-2
+        title: '色 2（赭金）'
+        title.en: 'Color 2 (Ochre)'
+        description: '默认 #a97323（浅色） / #d3a765（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #a97323 (light) / #d3a765 (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#a97323'
+        default-dark: '#d3a765'
+    -
+        id: onepage-canvas-solid-3
+        title: '色 3（土黄）'
+        title.en: 'Color 3 (Sandy)'
+        description: '默认 #8a6a2c（浅色） / #c9a86a（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #8a6a2c (light) / #c9a86a (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#8a6a2c'
+        default-dark: '#c9a86a'
+    -
+        id: onepage-canvas-solid-4
+        title: '色 4（苔绿）'
+        title.en: 'Color 4 (Moss)'
+        description: '默认 #4e7a4e（浅色） / #84b489（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #4e7a4e (light) / #84b489 (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#4e7a4e'
+        default-dark: '#84b489'
+    -
+        id: onepage-canvas-solid-5
+        title: '色 5（深青）'
+        title.en: 'Color 5 (Deep Teal)'
+        description: '默认 #0e6e63（浅色） / #6db3a3（暗色）；拾色器里的色块就是默认色，点一下即可恢复。注意：它同时是「强调色」的默认值，但两者独立'
+        description.en: 'Default #0e6e63 (light) / #6db3a3 (dark); the swatch in the picker is the default — click it to restore. Same value as the default accent, but independent.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#0e6e63'
+        default-dark: '#6db3a3'
+    -
+        id: onepage-canvas-solid-6
+        title: '色 6（黛紫）'
+        title.en: 'Color 6 (Violet)'
+        description: '默认 #52377a（浅色） / #8567bd（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #52377a (light) / #8567bd (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#52377a'
+        default-dark: '#8567bd'
+
+    -
+        id: onepage-canvas-ink
+        title: 浓度与几何
+        title.en: Density & Geometry
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: onepage-canvas-card-border
+        title: 卡片描边
+        title.en: Card Border
+        description: '彩色卡片的描边浓度（canvas 色兑透明，默认 45%）；100% 就是原生那种满色 1px'
+        description.en: 'Border opacity of colored cards (canvas color over transparent, default 45%); 100% = the native full-strength 1px.'
+        type: variable-number-slider
+        default: 45
+        min: 0
+        max: 100
+        step: 5
+        format: '%'
+    -
+        id: onepage-canvas-card-fill
+        title: 卡片底色
+        title.en: Card Fill
+        description: '彩色卡片的底色浓度（默认 7%，与 Obsidian 原生一致）'
+        description.en: 'Fill opacity of colored cards (default 7%, same as native Obsidian).'
+        type: variable-number-slider
+        default: 7
+        min: 0
+        max: 40
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-group-fill
+        title: 分组底色
+        title.en: Group Fill
+        description: '分组框的填充浓度（默认 5%）；0 = 只留发丝边框'
+        description.en: 'Fill opacity inside group frames (default 5%); 0 = hairline frame only.'
+        type: variable-number-slider
+        default: 5
+        min: 0
+        max: 30
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-hairline
+        title: 发丝线浓度
+        title.en: Hairline
+        description: '分组框 / 连线标签 / 画布浮层的描边浓度（默认 22%）'
+        description.en: 'Border opacity for group frames, edge labels and canvas floating bars (default 22%).'
+        type: variable-number-slider
+        default: 22
+        min: 0
+        max: 60
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-dot
+        title: 背景点阵
+        title.en: Dot Grid
+        description: '画布背景点阵的浓度（默认 26%）；0 = 纯纸面'
+        description.en: 'Opacity of the canvas dot grid (default 26%); 0 = plain paper.'
+        type: variable-number-slider
+        default: 26
+        min: 0
+        max: 60
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-edge-width
+        title: 连线粗细
+        title.en: Edge Width
+        description: '连线线宽（默认 1.5px，原生 2px）'
+        description.en: 'Edge stroke width (default 1.5px; native is 2px).'
+        type: variable-number-slider
+        default: 1.5
+        min: 0.5
+        max: 4
+        step: 0.5
+        format: px
+    -
+        id: onepage-canvas-label-size
+        title: 分组标题字号
+        title.en: Group Label Size
+        description: '分组标题字号（默认 1em = 与卡片同号；原生 1.5em）'
+        description.en: 'Group label font size (default 1em, i.e. card size; native is 1.5em).'
+        type: variable-number-slider
+        default: 1
+        min: 0.8
+        max: 2
+        step: 0.05
+        format: em
 
     -
         id: onepage-typography

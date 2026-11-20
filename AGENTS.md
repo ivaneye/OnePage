@@ -293,6 +293,70 @@ Obsidian 在 app.css 的 `body` 里提供 `--mermaid-*`，再由 `body, .mermaid
 
 ---
 
+## Canvas 画布（分组标题骑线）⚠️
+
+画布在基座里几乎是裸的（Cupertino 4.1.0 全表只有一条 `.canvas-card-menu`），整套画布语言是 OnePage 自己加的：
+
+| 层 | 位置 |
+| --- | --- |
+| 六色预设 `--onepage-canvas-color-1…6` | `src/20-tokens.css` §1（复用 Callout 墨色 / 强调色 / 标题色） |
+| 圆角、描边浓度、点阵、连线宽、标题字号 | `src/20-tokens.css` §4.1 |
+| `--canvas-*` ← 令牌的接线 | `src/20-tokens.css` §8 |
+| 结构与位置规则 | `src/90-onepage.css` §23 |
+| Style Settings「Canvas 画布」组 | `src/00-settings.css`（卡片圆角 + 分组标题画在框外） |
+
+DOM / 变量事实（Obsidian 1.14 `app.css`，逐条实测过）：
+
+- `.canvas-group-label` 是 group 节点 `.canvas-node` 的**直接子元素**，纯 CSS 绝对定位、**没有 inline style**
+  → 改位置不用 `!important`，`.canvas-node-group > .canvas-group-label` 的特异性（0,2,0）就压得住原生（0,1,0）。
+- 原生位置在框**外**上方：`top: calc(-1 * var(--size-4-1) * var(--zoom-multiplier))` + `translateY(-100%)`、
+  `transform-origin: bottom left`、`font-size: 1.5em`。
+- `--zoom-multiplier` = **1/√实际缩放**（实测缩放 0.65 → 1.24），让标题比画布缩得慢；标签的
+  `max-width: calc(100% / var(--zoom-multiplier))` 也靠它。**改位置必须保留这两项**，否则缩小后标题
+  相对分组越来越小 / 长标题不省略直接溢出。它在 `app.css` 的 `.canvas-wrapper` 上，已在 `verify.mjs` 的
+  `EXTERNAL_VARS` 登记（同批还有 `--shadow-stationary`、`--size-4-1`）。
+- **group 的 z-index 极负**（实测 -137808），整块在卡片下层 → 标题只要进框就会钻到卡片下面。
+- `.canvas-node-group:not(.is-focused):not(.is-selected) { pointer-events: none }`，只有 `.canvas-group-label`
+  是 `pointer-events: initial` + `cursor: grab` → **标签是分组唯一的拖拽 / 双击改名热区**，被内容盖住就等于
+  分组拖不动、改不了名。
+- `--canvas-color` 原生硬编码 `#c0c0c0`（暗色 `#7e7e7e`），六色靠 `.mod-canvas-color-N` 在**元素自身**
+  覆盖 `--canvas-color: var(--canvas-color-N)` → **只重绑 `--canvas-color-N`，别动 `--color-*`**
+  （那会连带标签 / 报错 / 插件配色一起变）。
+- ⚠️ `--canvas-color`（未着色的默认灰）在 app.css 里写了**两处**：`body` = `#c0c0c0`、`body.theme-dark` = `#7e7e7e`。
+  后者特异性 (0,1,1) 高于 `body`，**只在 `body` 里接线的话暗色画布仍是原生冷灰**（实测暗色读到 `#7e7e7e`）。
+  现在两处都接 `--onepage-canvas-default`（Style Settings「未着色的默认灰」，浅 `#ada396` / 暗 `#68615a`），
+  同一个令牌还供：缩略图方块与视野框（原生 rect 走 `--background-modifier-border`、视野框是 `silver`）、
+  连线端点的小圆环（原生 3px 实心冷灰环）。
+
+现行实现是**骑线 legend**：压在分组边框上、下半截进框，只吃掉约 10px。所以库里 Canvas 规范
+「卡片内边距 18px + 标题带 58px 在框外」生成的图不会被压住，规范不用改。
+
+Style Settings 暴露项（「Canvas 画布」组，`src/00-settings.css`）：
+
+- 卡片圆角、分组标题画在框外（class-toggle）；
+- **六色**：`canvas-custom` 开关 + 6 个 `variable-themed-color`（令牌 `--onepage-canvas-solid-N`）。
+  默认关 → 六色走派生（跟 Callout 墨色 / 强调色 / 标题色）；打开才切固定 hex（默认值 = 派生结果的快照）。
+  这就是 Mermaid 那套「派生默认 + 开关切实色」的复刻 —— **别把派生令牌直接挂 themed-color**：
+  `verify` 会拿 `default-light/dark` 与令牌逐字比对，而派生令牌写的是 `var(--onepage-callout-*)`，必然对不上。
+- **浓度与几何**：卡片描边 / 卡片底 / 分组底 / 发丝 / 点阵 / 连线粗细 / 分组标题字号（全是 number-slider，
+  `default` + `format` 必须与令牌逐字一致，例如 `45` + `%` = 令牌 `45%`）。
+
+嵌入限制：`![[x.canvas]]` 渲染的是 `svg.canvas-minimap`（每个节点一个 `rect`，**没有文字、不可缩放**），
+永远不是真实画布 → 主题只把它做成一张缩略图卡片。要「真实图」只能命令面板 `Export canvas as image`
+导出 PNG 再 `![[x.png]]`，或用链接跳转 `[[x.canvas|图名]]`。
+
+- 为什么不做成「完全进框」：内容坐标写死在 `.canvas` 文件里，标题进框 20px 就直接压住第一行卡片（实测）。
+- 例外：图片 / 文件节点铺满分组（内容贴到框顶）时，骑线标签仍会被卡片盖住（实测 TOGAF 图）→
+  Style Settings「分组标题画在框外」（`body.canvas-label-outside`）退回原生位置，只保留字号与配色。
+- 分组标题的 `background-color` 必须是纸面色：它靠这块底把边框线“啃”出缺口；有主题色的分组只用
+  **彩色文字**标记归属（原生是整块 `--canvas-color` 背景 + 白字，压上去像一块色块）。
+
+性能：画布交互就是**每帧写 inline style**，所以 §23 里**禁 `:has()` / `[style*=]`**（`[style*=` 等于告诉
+浏览器“任何 style 变化都可能影响我”→ 全文档重算，2.0.0 就栽在这类写法上）。实测 `style_write` 场景
+132µs → 130µs，无回归；改这一节后要跑 `npm run perf -- <app.css> --tree 2000`。
+
+---
+
 ## Style Settings 颜色控件的浅/暗预览底（⚠️ 与 `body.` 前缀有关）
 
 `variable-themed-color` 的 UI 是「浅色底 + 色块 / 暗色底 + 色块」两块，插件给它写的是
