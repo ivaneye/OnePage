@@ -2,6 +2,29 @@
 
 > Full changelog. The README only links here — releases are append-only.
 
+### 2.4.0
+
+**Canvas joins OnePage: palette, group labels, and 17 new settings.**
+
+The canvas used to be essentially stock Obsidian (cool greys, macOS system colors). It now speaks the paper language:
+
+- **Six presets** are remapped to the Callout inks / accent / heading colors (stock used system red/orange/yellow/green/cyan/purple), so changing your Callout or accent colors carries over to the canvas
+- **The uncolored default grey** is now a warm grey (`#ada396` light / `#68615a` dark) and covers four places at once: borders of uncolored cards, uncolored edges, minimap blocks and viewport frame, and the connection-point ring (all cool grey `#c0c0c0` / `#7e7e7e` before)
+- **Group labels straddle the frame** instead of sitting above it — half inside, fieldset-legend style — at 1em instead of 1.5em, with a paper background and a hairline. It only eats ~10px, so diagrams authored with 18px card padding inside groups stay clear. Groups filled edge-to-edge by an image/file node can cover the label; there is a setting to put it back outside
+- **Cards and floating UI**: 10px card radius, colored borders softened to 45%, colored fill 7%, group fill 5%, hairline 22%, edges 1.5px; the bottom card menu, the right control bar and context menus all become paper + hairline + larger radius; selection and focus use the theme accent
+- **Embedded canvases** (`![[x.canvas]]`) only ever render a thumbnail (Obsidian emits a minimap: no text, not zoomable) — it is now presented as a paper thumbnail card. For a real rendering, export a PNG from the command palette and embed that
+
+**New Style Settings** (Canvas)
+
+- Card radius; group label outside the frame
+- Presets: a "Custom presets" toggle (off by default = follow Callout / accent / heading colors) plus six fixed colors and the uncolored default grey (light/dark)
+- Density & geometry: card border, card fill, group fill, hairline, dot grid, edge width, group label size
+
+**Compatibility**
+
+- Minimum Obsidian version stays **1.14.0**.
+- Verified with `build` / `verify`; `diff:style` reports zero differences in light / dark / demo / translucent; `perf` stays within thresholds (no regression in the canvas inline-style scenario).
+
 ### 2.3.0
 
 **Hover sidebars are usable again, and Notebook Navigator now speaks OnePage's palette.**

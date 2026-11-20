@@ -135,6 +135,16 @@ settings:
         default-light: '#52377a'
         default-dark: '#8567bd'
     -
+        id: onepage-canvas-default
+        title: '未着色的默认灰'
+        title.en: 'Uncolored Gray'
+        description: '没选颜色的卡片描边、连线、空位都走这个色（默认 #ada396 暖灰 / 暗色 #68615a）。原生是冷灰 #c0c0c0，在纸上发青；想更明显就调深一点'
+        description.en: 'Used by cards/edges/placeholders without a color (default #ada396 light / #68615a dark). Obsidian’s native #c0c0c0 is a cool gray that turns blue-ish on warm paper; darken it to make frames stronger.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#ada396'
+        default-dark: '#68615a'
+    -
         id: onepage-typo-h3
         title: 三级标题
         title.en: Heading 3
@@ -633,6 +643,200 @@ settings:
         format: hex
         default-light: '#b1aca2'
         default-dark: '#8a8478'
+
+    -
+        id: onepage-canvas
+        title: Canvas 画布
+        title.en: Canvas
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: onepage-canvas-radius
+        title: 卡片圆角
+        title.en: Card Radius
+        description: '画布卡片 / 浮层的圆角（默认 10px）；0 = 直角'
+        description.en: 'Corner radius of canvas cards and floating bars (default 10px); 0 = square.'
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 20
+        step: 1
+        format: px
+    -
+        id: canvas-label-outside
+        title: 分组标题画在框外
+        title.en: Group Label Outside
+        description: 默认画在分组边框上（骑线，下半截进框）；开启后回到原生位置（完全在框外上方）。分组内容贴到框顶时（图片/文件节点铺满）标签会被盖住，这时打开本项
+        description.en: 'By default the group label straddles the frame line (fieldset style). Turn on to restore the native position fully above the frame — useful when a group’s content is flush with its top edge (e.g. a full-bleed image node).'
+        type: class-toggle
+
+    -
+        id: onepage-canvas-colors
+        title: 预设色（六色 + 默认灰）
+        title.en: Color Presets
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: canvas-custom
+        title: 自定义六色
+        title.en: Custom Presets
+        description: 默认跟随「Callout 配色 / 强调色 / 标题色」（改那些，画布跟着变）。打开本项才启用下面六个固定色（「未着色」的默认灰始终独立）
+        description.en: 'Off by default: the six presets follow your Callout ink / accent / heading colors. Turn on to use the six fixed colors below instead. The “uncolored” gray below is always independent.'
+        type: class-toggle
+    -
+        id: onepage-canvas-solid-1
+        title: '色 1（陶红）'
+        title.en: 'Color 1 (Clay)'
+        description: '默认 #a5523f（浅色） / #cb8272（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #a5523f (light) / #cb8272 (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#a5523f'
+        default-dark: '#cb8272'
+    -
+        id: onepage-canvas-solid-2
+        title: '色 2（赭金）'
+        title.en: 'Color 2 (Ochre)'
+        description: '默认 #a97323（浅色） / #d3a765（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #a97323 (light) / #d3a765 (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#a97323'
+        default-dark: '#d3a765'
+    -
+        id: onepage-canvas-solid-3
+        title: '色 3（土黄）'
+        title.en: 'Color 3 (Sandy)'
+        description: '默认 #8a6a2c（浅色） / #c9a86a（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #8a6a2c (light) / #c9a86a (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#8a6a2c'
+        default-dark: '#c9a86a'
+    -
+        id: onepage-canvas-solid-4
+        title: '色 4（苔绿）'
+        title.en: 'Color 4 (Moss)'
+        description: '默认 #4e7a4e（浅色） / #84b489（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #4e7a4e (light) / #84b489 (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#4e7a4e'
+        default-dark: '#84b489'
+    -
+        id: onepage-canvas-solid-5
+        title: '色 5（深青）'
+        title.en: 'Color 5 (Deep Teal)'
+        description: '默认 #0e6e63（浅色） / #6db3a3（暗色）；拾色器里的色块就是默认色，点一下即可恢复。注意：它同时是「强调色」的默认值，但两者独立'
+        description.en: 'Default #0e6e63 (light) / #6db3a3 (dark); the swatch in the picker is the default — click it to restore. Same value as the default accent, but independent.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#0e6e63'
+        default-dark: '#6db3a3'
+    -
+        id: onepage-canvas-solid-6
+        title: '色 6（黛紫）'
+        title.en: 'Color 6 (Violet)'
+        description: '默认 #52377a（浅色） / #8567bd（暗色）；拾色器里的色块就是默认色，点一下即可恢复'
+        description.en: 'Default #52377a (light) / #8567bd (dark); the swatch in the picker is the default — click it to restore.'
+        type: variable-themed-color
+        format: hex
+        default-light: '#52377a'
+        default-dark: '#8567bd'
+
+    -
+        id: onepage-canvas-ink
+        title: 浓度与几何
+        title.en: Density & Geometry
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: onepage-canvas-card-border
+        title: 卡片描边
+        title.en: Card Border
+        description: '彩色卡片的描边浓度（canvas 色兑透明，默认 45%）；100% 就是原生那种满色 1px'
+        description.en: 'Border opacity of colored cards (canvas color over transparent, default 45%); 100% = the native full-strength 1px.'
+        type: variable-number-slider
+        default: 45
+        min: 0
+        max: 100
+        step: 5
+        format: '%'
+    -
+        id: onepage-canvas-card-fill
+        title: 卡片底色
+        title.en: Card Fill
+        description: '彩色卡片的底色浓度（默认 7%，与 Obsidian 原生一致）'
+        description.en: 'Fill opacity of colored cards (default 7%, same as native Obsidian).'
+        type: variable-number-slider
+        default: 7
+        min: 0
+        max: 40
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-group-fill
+        title: 分组底色
+        title.en: Group Fill
+        description: '分组框的填充浓度（默认 5%）；0 = 只留发丝边框'
+        description.en: 'Fill opacity inside group frames (default 5%); 0 = hairline frame only.'
+        type: variable-number-slider
+        default: 5
+        min: 0
+        max: 30
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-hairline
+        title: 发丝线浓度
+        title.en: Hairline
+        description: '分组框 / 连线标签 / 画布浮层的描边浓度（默认 22%）'
+        description.en: 'Border opacity for group frames, edge labels and canvas floating bars (default 22%).'
+        type: variable-number-slider
+        default: 22
+        min: 0
+        max: 60
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-dot
+        title: 背景点阵
+        title.en: Dot Grid
+        description: '画布背景点阵的浓度（默认 26%）；0 = 纯纸面'
+        description.en: 'Opacity of the canvas dot grid (default 26%); 0 = plain paper.'
+        type: variable-number-slider
+        default: 26
+        min: 0
+        max: 60
+        step: 1
+        format: '%'
+    -
+        id: onepage-canvas-edge-width
+        title: 连线粗细
+        title.en: Edge Width
+        description: '连线线宽（默认 1.5px，原生 2px）'
+        description.en: 'Edge stroke width (default 1.5px; native is 2px).'
+        type: variable-number-slider
+        default: 1.5
+        min: 0.5
+        max: 4
+        step: 0.5
+        format: px
+    -
+        id: onepage-canvas-label-size
+        title: 分组标题字号
+        title.en: Group Label Size
+        description: '分组标题字号（默认 1em = 与卡片同号；原生 1.5em）'
+        description.en: 'Group label font size (default 1em, i.e. card size; native is 1.5em).'
+        type: variable-number-slider
+        default: 1
+        min: 0.8
+        max: 2
+        step: 0.05
+        format: em
 
     -
         id: onepage-typography
@@ -8204,6 +8408,32 @@ body {
   --onepage-callout-example: #57786f;
   --onepage-callout-quote: #7d7368;
 
+  /* Canvas 六色预设：Obsidian 原生接的是 macOS 系统色（高彩度偏冷），铺在暖白/暖棕纸面上
+     像贴纸。这里改接 Callout 墨色 / 强调色 / 标题色 —— 用户改 Callout 或强调色时画布跟着变。
+     ⚠️ 只重绑 `--canvas-color-N`（见 §8 接线），**不要动 `--color-*`** —— 那会连带
+     标签 / 报错 / 插件配色一起变（Canvas 原生就是 `--canvas-color-N: var(--color-red)` 这批）。 */
+  --onepage-canvas-color-1: var(--onepage-callout-fail);
+  --onepage-canvas-color-2: var(--onepage-callout-important);
+  --onepage-canvas-color-3: var(--onepage-callout-tip);
+  --onepage-canvas-color-4: var(--onepage-callout-success);
+  --onepage-canvas-color-5: var(--text-accent);
+  --onepage-canvas-color-6: var(--onepage-typo-h2);
+
+  /* 六色的**实色**版本：只在 Style Settings 打开「自定义六色」（body.canvas-custom）时接管。
+     默认路径走上面的派生值 → 用户改 Callout / 强调色 / 标题色时画布自动跟随；
+     打开开关才切成固定 hex（默认值 = 当前派生结果，verify 会逐字校验，暗色另给一套）。 */
+  --onepage-canvas-solid-1: #a5523f;
+  --onepage-canvas-solid-2: #a97323;
+  --onepage-canvas-solid-3: #8a6a2c;
+  --onepage-canvas-solid-4: #4e7a4e;
+  --onepage-canvas-solid-5: #0e6e63;
+  --onepage-canvas-solid-6: #52377a;
+
+  /* 「未着色」元素的默认灰：没选颜色的卡片描边 / 连线 / 空位占位色。
+     Obsidian 原生硬编码 #c0c0c0（暗色 #7e7e7e）——冷灰，压在暖纸面上发青、且太淡
+     （描边还要再兑 45% 透明）。这里换成暖灰，明度比原生深一档，边框才立得住。 */
+  --onepage-canvas-default: #ada396;
+
   /* 正文文字：normal = 正文 / muted = 次要（属性名、状态栏） / faint = 弱化（占位、行号） */
   --onepage-text-normal: #3d3730;
   --onepage-text-muted: #857d70;
@@ -8281,6 +8511,15 @@ body.theme-dark {
   --onepage-callout-example: #8fb0a4;
   --onepage-callout-quote: #a89b8d;
 
+  /* 六色实色（自定义六色开关用） */
+  --onepage-canvas-solid-1: #cb8272;
+  --onepage-canvas-solid-2: #d3a765;
+  --onepage-canvas-solid-3: #c9a86a;
+  --onepage-canvas-solid-4: #84b489;
+  --onepage-canvas-solid-5: #6db3a3;
+  --onepage-canvas-solid-6: #8567bd;
+  --onepage-canvas-default: #68615a;
+
   --onepage-text-normal: #cfc7bd;
   --onepage-text-muted: #948d83;
   --onepage-text-faint: #6b665e;
@@ -8354,6 +8593,39 @@ body {
   --onepage-bases-row-height: 34px;
   --onepage-bases-group-gap: 18px;
   --onepage-bases-card-radius: 12px;
+}
+
+/* ---------------------------------------------------------------------
+   4.1 组件（Canvas）
+   ---------------------------------------------------------------------
+   结构与位置规则在 90-onepage.css §23。这里只放「可调项」的默认值。 */
+body {
+  /* 卡片 / 分组框圆角（基座卡片是 --radius-m: 8px，OnePage 比原生略大一点） */
+  --onepage-canvas-radius: 10px;
+  --onepage-canvas-group-radius: 12px;
+
+  /* 彩色卡片的描边浓度：canvas-color 兑透明。原生是满色 1px，在纸上太响 */
+  --onepage-canvas-card-border: 45%;
+  /* 彩色卡片底 / 分组填充：原生 7%，分组用更淡的一档，避免整块发灰 */
+  --onepage-canvas-card-fill: 7%;
+  --onepage-canvas-group-fill: 5%;
+
+  /* 发丝线浓度：分组框 / 连线标签 / 画布浮层共用（Cupertino 4.1.0 的
+     --background-modifier-border 是不透明冷灰 #d0d0d2，在纸面上发青，不用它） */
+  --onepage-canvas-hairline: 22%;
+  /* 背景点阵浓度 */
+  --onepage-canvas-dot: 26%;
+
+  /* 连线：原生 2px 满色（缩得越大越粗），改 1.5px 更接近发丝 */
+  --onepage-canvas-edge-width: 1.5px;
+
+  /* 分组标题（骑线 legend）：字号 = 1em 跟随卡片字号（原生 1.5em 太大），
+     inset = 左缩进，pad = 内边距 */
+  --onepage-canvas-label-size: 1em;
+  --onepage-canvas-label-inset: 14px;
+  --onepage-canvas-label-pad-y: 2px;
+  --onepage-canvas-label-pad-x: 8px;
+  --onepage-canvas-label-radius: 5px;
 }
 
 /* ---------------------------------------------------------------------
@@ -8496,6 +8768,52 @@ body.mermaid-custom {
   --mermaid-color-8: var(--onepage-mermaid-color-8);
 }
 
+/* ---------------------------------------------------------------------
+   8. 接线：Canvas → 令牌
+   ---------------------------------------------------------------------
+
+   Obsidian（app.css `body`）提供的画布变量，主题只重绑这组，不写 `.canvas-*` 选择器：
+
+     --canvas-background      画布底（= var(--background-primary)）
+     --canvas-dot-pattern     背景点阵（= var(--color-base-30)，冷灰）
+     --canvas-card-label-color 卡片小标题（= var(--text-faint)）
+     --canvas-color           无彩色节点/连线的默认色（原生硬编码 #c0c0c0 / 暗色 #7e7e7e）
+     --canvas-color-1…6       六色预设（原生 = --color-red / orange / … 系统色）
+
+   ⚠️ 六色**只重绑 `--canvas-color-N`**：`.mod-canvas-color-5 { --canvas-color: var(--canvas-color-5) }`
+      是唯一的接入点，改 `--color-*` 会连带标签、报错、插件配色一起变。
+   ⚠️ `--canvas-color` 是「无彩色」的兜底（原生冷灰 #c0c0c0），接 `--onepage-canvas-default` 暖灰；
+      有色的节点/连线由 `.mod-canvas-color-N` 在**元素自身**覆盖，不受这里影响。 */
+body {
+  --canvas-background: var(--onepage-bg-primary);
+  --canvas-dot-pattern: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-dot), transparent);
+  --canvas-card-label-color: var(--onepage-text-faint);
+  --canvas-color: var(--onepage-canvas-default);
+
+  --canvas-color-1: var(--onepage-canvas-color-1);
+  --canvas-color-2: var(--onepage-canvas-color-2);
+  --canvas-color-3: var(--onepage-canvas-color-3);
+  --canvas-color-4: var(--onepage-canvas-color-4);
+  --canvas-color-5: var(--onepage-canvas-color-5);
+  --canvas-color-6: var(--onepage-canvas-color-6);
+}
+
+/* ⚠️ app.css 把「无彩色」写成了两处：`body`（#c0c0c0）与 `body.theme-dark`（#7e7e7e），
+   后者特异性 (0,1,1) 高于上面那条 `body` —— 不在暗色里再声明一次，暗色画布仍是原生冷灰。 */
+body.theme-dark {
+  --canvas-color: var(--onepage-canvas-default);
+}
+
+/* 开关打开（body.canvas-custom）后，六色改用固定实色；纸面配色与浓度仍走令牌。 */
+body.canvas-custom {
+  --onepage-canvas-color-1: var(--onepage-canvas-solid-1);
+  --onepage-canvas-color-2: var(--onepage-canvas-solid-2);
+  --onepage-canvas-color-3: var(--onepage-canvas-solid-3);
+  --onepage-canvas-color-4: var(--onepage-canvas-solid-4);
+  --onepage-canvas-color-5: var(--onepage-canvas-solid-5);
+  --onepage-canvas-color-6: var(--onepage-canvas-solid-6);
+}
+
 /* =====================================================================
    Style Settings 颜色控件的初始色（由 scripts/build.mjs 自动生成，请勿手改）
    来源：src/00-settings.css 里每个 variable-themed-color 的 default-light/dark
@@ -8508,6 +8826,8 @@ body.mermaid-custom {
 .setting-item[data-id="onepage-typo-h1"] .themed-color-wrapper > .theme-dark { --pcr-color: #4f74af; }
 .setting-item[data-id="onepage-typo-h2"] .themed-color-wrapper > .theme-light { --pcr-color: #52377a; }
 .setting-item[data-id="onepage-typo-h2"] .themed-color-wrapper > .theme-dark { --pcr-color: #8567bd; }
+.setting-item[data-id="onepage-canvas-default"] .themed-color-wrapper > .theme-light { --pcr-color: #ada396; }
+.setting-item[data-id="onepage-canvas-default"] .themed-color-wrapper > .theme-dark { --pcr-color: #68615a; }
 .setting-item[data-id="onepage-typo-h3"] .themed-color-wrapper > .theme-light { --pcr-color: #0e6e63; }
 .setting-item[data-id="onepage-typo-h3"] .themed-color-wrapper > .theme-dark { --pcr-color: #4e9a8a; }
 .setting-item[data-id="onepage-typo-h4"] .themed-color-wrapper > .theme-light { --pcr-color: #ce5567; }
@@ -8594,6 +8914,18 @@ body.mermaid-custom {
 .setting-item[data-id="onepage-mermaid-color-7"] .themed-color-wrapper > .theme-dark { --pcr-color: #7fa7c4; }
 .setting-item[data-id="onepage-mermaid-color-8"] .themed-color-wrapper > .theme-light { --pcr-color: #b1aca2; }
 .setting-item[data-id="onepage-mermaid-color-8"] .themed-color-wrapper > .theme-dark { --pcr-color: #8a8478; }
+.setting-item[data-id="onepage-canvas-solid-1"] .themed-color-wrapper > .theme-light { --pcr-color: #a5523f; }
+.setting-item[data-id="onepage-canvas-solid-1"] .themed-color-wrapper > .theme-dark { --pcr-color: #cb8272; }
+.setting-item[data-id="onepage-canvas-solid-2"] .themed-color-wrapper > .theme-light { --pcr-color: #a97323; }
+.setting-item[data-id="onepage-canvas-solid-2"] .themed-color-wrapper > .theme-dark { --pcr-color: #d3a765; }
+.setting-item[data-id="onepage-canvas-solid-3"] .themed-color-wrapper > .theme-light { --pcr-color: #8a6a2c; }
+.setting-item[data-id="onepage-canvas-solid-3"] .themed-color-wrapper > .theme-dark { --pcr-color: #c9a86a; }
+.setting-item[data-id="onepage-canvas-solid-4"] .themed-color-wrapper > .theme-light { --pcr-color: #4e7a4e; }
+.setting-item[data-id="onepage-canvas-solid-4"] .themed-color-wrapper > .theme-dark { --pcr-color: #84b489; }
+.setting-item[data-id="onepage-canvas-solid-5"] .themed-color-wrapper > .theme-light { --pcr-color: #0e6e63; }
+.setting-item[data-id="onepage-canvas-solid-5"] .themed-color-wrapper > .theme-dark { --pcr-color: #6db3a3; }
+.setting-item[data-id="onepage-canvas-solid-6"] .themed-color-wrapper > .theme-light { --pcr-color: #52377a; }
+.setting-item[data-id="onepage-canvas-solid-6"] .themed-color-wrapper > .theme-dark { --pcr-color: #8567bd; }
 /* =====================================================================
    ============== OnePage 定制层 (以下为 OnePage 专属样式) ==============
    固化配色: 暗色 = 暖棕·冷锚 | 浅色 = 暖白纸张
@@ -10544,4 +10876,186 @@ body .nn-calendar-right-sidebar {
 }
 body.is-translucent .nn-list-sticky-header {
   --nn-theme-list-bg: color-mix(in srgb, var(--onepage-sidebar-bg) 96%, transparent);
+}
+
+/* ---------- 23. Canvas：纸面配色 + 分组标题骑线 ----------
+
+   变量接线在 src/20-tokens.css §8（--canvas-* ← 令牌），这里只放结构与位置规则。
+   DOM 依据（Obsidian 1.14 app.css，逐条核对过）：
+     .canvas-wrapper（JS 挂 --zoom-multiplier）
+       ├ .canvas-background > circle                    背景点阵
+       ├ .canvas-edges                                  连线（path.canvas-display-path / polygon.canvas-path-end）
+       └ .canvas-node
+           ├ .canvas-node-container > .canvas-node-content   卡片底 / 描边
+           ├ .canvas-node-label                          卡片小标题（缩得很小或悬停才出现）
+           └ .canvas-group-label                         分组标题（只有分组节点有）
+
+   画布在基座里几乎是裸的（Cupertino 4.1.0 全表只有一条 .canvas-card-menu），
+   所以这一节不是「改」，而是把系统色 + 系统几何换成 OnePage 的纸面语言。
+
+   ⚠️ 分组标题：原生画在框**外**上方（top 负值 + translateY(-100%)，transform-origin: bottom left）。
+      这里改成「骑线」——压在分组边框上、下半截进框里（HTML fieldset 的 legend 效果）。
+      · 为什么不是**完全**放进框内：内容位置写死在 .canvas 文件坐标里（卡片内边距 18px），
+        标题进框 20px 就直接压住第一行卡片；而且分组节点 z-index 极负（实测 -137808），
+        标签会被同层卡片盖住（试过，改完看不见标题）。
+      · 骑线只吃掉约 10px，18px 内边距的图不重叠 → 与库里 Canvas 规范的「标题带 58px 在框外」
+        兼容，规范不用改。
+   ⚠️ 必须保留 scale(var(--zoom-multiplier)) 和 max-width: calc(100% / var(--zoom-multiplier))：
+      --zoom-multiplier 是 1/√实际缩放（实测缩放 0.65 时为 1.24），让标题比画布缩得慢；
+      去掉 scale → 缩小后标题相对分组越来越小；去掉 max-width 里的除法 → 长标题溢出框外不省略。
+   ⚠️ .canvas-group-label 是分组**唯一的**抓取 / 双击改名热区：
+      .canvas-node-group:not(.is-focused):not(.is-selected) 是 pointer-events:none，
+      只有标签是 pointer-events:initial + cursor:grab。改位置可以，别让它被内容盖住，
+      否则分组拖不动、也改不了名。 */
+
+/* —— 分组：暖灰发丝框 + 极淡填充（原生是满色 1px + 7% 系统色） —— */
+.canvas-node-group .canvas-node-container {
+  border-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--onepage-canvas-group-radius);
+}
+
+.canvas-node-group.is-themed .canvas-node-container {
+  border-color: color-mix(in srgb, var(--canvas-color) 40%, transparent);
+}
+
+.canvas-node-group .canvas-node-content {
+  background-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-group-fill), transparent);
+}
+
+.canvas-node-group.is-themed .canvas-node-content {
+  background-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-group-fill), transparent);
+}
+
+/* —— 分组标题：骑线 legend ——
+   上半截在框外、下半截在框内，纸面底把边框线「咬」出一个缺口。 */
+.canvas-node-group > .canvas-group-label {
+  top: 0;
+  left: calc(var(--onepage-canvas-label-inset) * var(--zoom-multiplier));
+  transform: translateY(-50%) scale(var(--zoom-multiplier));
+  transform-origin: left center;
+  max-width: calc(100% / var(--zoom-multiplier) - 2 * var(--onepage-canvas-label-inset));
+  padding: var(--onepage-canvas-label-pad-y) var(--onepage-canvas-label-pad-x);
+  font-size: var(--onepage-canvas-label-size);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  border-radius: var(--onepage-canvas-label-radius);
+  color: var(--onepage-text-muted);
+  background-color: var(--onepage-bg-primary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+}
+
+/* 有主题色的分组：标签底仍然是纸面（保持骑线的缺口），只用彩色文字标记归属。
+   原生这里给的是 `background-color: var(--canvas-color)` + 白字，压上去像一块色块。 */
+.canvas-node-group.is-themed > .canvas-group-label:not([contenteditable="true"]) {
+  background-color: var(--onepage-bg-primary);
+  color: color-mix(in srgb, var(--canvas-color) 62%, var(--onepage-text-normal));
+}
+
+/* 原生还会给 .mod-foreground-light/dark 的标签配白字（特异性更高），一并接管 */
+.canvas-node-group.is-themed > .canvas-group-label:not([contenteditable="true"]):is(.mod-foreground-light, .mod-foreground-dark) {
+  color: color-mix(in srgb, var(--canvas-color) 62%, var(--onepage-text-normal));
+}
+
+/* —— 卡片：圆角大一点，彩色描边降到 45%（原生满色 1px） —— */
+.canvas-node:not(.canvas-node-group) > .canvas-node-container {
+  border-radius: var(--onepage-canvas-radius);
+  border-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-card-border), transparent);
+}
+
+.canvas-node:not(.canvas-node-group).is-themed > .canvas-node-container {
+  border-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-card-border), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--canvas-color) 22%, transparent), var(--shadow-stationary);
+}
+
+.canvas-node.is-themed .canvas-node-content {
+  background-color: color-mix(in srgb, var(--canvas-color) var(--onepage-canvas-card-fill), transparent);
+}
+
+/* —— 连线：线宽 1.5px（原生 2px），颜色沿用 --canvas-color（有色的连线仍然是自己的颜色） —— */
+.canvas-edges path.canvas-display-path {
+  stroke-width: calc(var(--onepage-canvas-edge-width) * var(--zoom-multiplier));
+}
+
+/* 连线标签：纸面小药丸，用来遮住穿过的线（原生只有 --background-primary 底） */
+.canvas-path-label {
+  color: var(--onepage-text-muted);
+  background-color: var(--onepage-bg-primary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--radius-s);
+}
+
+/* —— 画布浮层：底部卡片菜单 / 右侧控制条 / 右键菜单，统一纸面 + 发丝线 + 大圆角 —— */
+.canvas-card-menu,
+.canvas-control-group,
+.canvas-menu,
+.canvas-submenu {
+  background-color: var(--onepage-bg-primary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--onepage-canvas-radius);
+  box-shadow: var(--shadow-s);
+}
+
+/* 控制条内部的分隔线：基座 4.1.0 的 --background-modifier-border 是不透明冷灰，发青 */
+.canvas-control-item {
+  border-bottom-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+}
+
+.canvas-card-menu .canvas-card-menu-divider {
+  background-color: color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+}
+
+/* —— 选中 / 聚焦：用 OnePage 的强调色（原生走 --color-accent，可能与主题强调色不是一个） —— */
+.canvas-selection {
+  border-color: var(--text-accent);
+  background-color: color-mix(in srgb, var(--text-accent) 8%, transparent);
+}
+
+.canvas-selection.mod-group-selection {
+  border-color: color-mix(in srgb, var(--text-accent) 30%, transparent);
+  background-color: color-mix(in srgb, var(--text-accent) 3%, transparent);
+  border-radius: var(--onepage-canvas-group-radius);
+}
+
+.canvas-node:not(.canvas-node-group).is-selected > .canvas-node-container,
+.canvas-node:not(.canvas-node-group).is-focused > .canvas-node-container {
+  border-color: var(--text-accent);
+  box-shadow: var(--shadow-stationary), 0 0 0 2px var(--text-accent);
+}
+
+/* —— 缩略图：冷灰改暖灰（原生 rect 用 --background-modifier-border、视野框用 silver） —— */
+.canvas-minimap rect {
+  stroke: color-mix(in srgb, var(--onepage-canvas-default) 70%, transparent);
+  fill: color-mix(in srgb, var(--onepage-canvas-default) 70%, transparent);
+}
+
+.canvas-minimap path {
+  stroke: color-mix(in srgb, var(--onepage-canvas-default) 45%, transparent);
+}
+
+/* 连线端点的小圆环：基座 4.1.0 的 --background-modifier-border 是不透明冷灰，发青 */
+.canvas-node-connection-point:after {
+  border-color: color-mix(in srgb, var(--onepage-canvas-default) 70%, transparent);
+}
+
+/* —— Style Settings「分组标题画在框外」（body.canvas-label-outside）——
+   图片 / 文件节点铺满分组（内容贴到框顶）时，骑线标签会被卡片盖住（实测 TOGAF 图）。
+   打开开关就退回原生位置：完全在框外上方，只换字体与发丝描边，不动位置。 */
+body.canvas-label-outside .canvas-node-group > .canvas-group-label {
+  top: calc(-1 * var(--size-4-1) * var(--zoom-multiplier));
+  transform: translateY(-100%) scale(var(--zoom-multiplier));
+  transform-origin: left bottom;
+  max-width: calc(100% / var(--zoom-multiplier));
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* —— 嵌入到笔记里的 Canvas（`![[xxx.canvas]]`）——
+   Obsidian 的嵌入**不是**真实画布：渲染的是 `svg.canvas-minimap`，每个节点一个 rect，
+   没有文字、不可缩放。所以嵌入性内容只能是「缩略图」，要真实图只能导出 PNG 再 ![[…]]。
+   这里把它做成一张缩略图卡片（纸面下沉一档 + 发丝描边），别像浮在纸面上的残影。 */
+.inline-embed > .canvas-minimap {
+  padding: var(--size-4-2);
+  background-color: var(--onepage-bg-secondary);
+  border: 1px solid color-mix(in srgb, var(--onepage-text-muted) var(--onepage-canvas-hairline), transparent);
+  border-radius: var(--onepage-canvas-radius);
 }
